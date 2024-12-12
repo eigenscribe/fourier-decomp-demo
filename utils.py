@@ -5,18 +5,19 @@ def calculate_fourier_coefficients(f, T, n_terms):
     """Calculate Fourier series coefficients."""
     L = T/2
     t = np.linspace(-L, L, 1000)
+    y = f(t)
     
-    a0 = 1/L * integrate.simpson(y=f(t), x=t)
+    a0 = 1/L * integrate.simpson(y=y, x=t)
     
     an = []
     bn = []
     
     for n in range(1, n_terms + 1):
-        an_integrand = lambda t: f(t) * np.cos(n * np.pi * t / L)
-        bn_integrand = lambda t: f(t) * np.sin(n * np.pi * t / L)
+        an_integrand = f(t) * np.cos(n * np.pi * t / L)
+        bn_integrand = f(t) * np.sin(n * np.pi * t / L)
         
-        an.append(1/L * integrate.simpson(y=an_integrand(t), x=t))
-        bn.append(1/L * integrate.simpson(y=bn_integrand(t), x=t))
+        an.append(1/L * integrate.simpson(y=an_integrand, x=t))
+        bn.append(1/L * integrate.simpson(y=bn_integrand, x=t))
     
     return a0, np.array(an), np.array(bn)
 
