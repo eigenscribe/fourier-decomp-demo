@@ -3,9 +3,10 @@
 
 /* Main container and background */
 .stApp {
-    background-image: url(https://assets.codepen.io/7124932/wispbackground.jpg?format=auto);
+    background-image: url(https://assets.codepen.io/7124932/spacebackground_00.png?format=auto);
     background-size: cover;
     background-attachment: fixed;
+    color: #ffffff;
 }
 
 /* Apply Aclonica font to all text */
