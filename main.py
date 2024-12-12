@@ -14,6 +14,10 @@ st.set_page_config(
     layout="wide"
 )
 
+# Load custom CSS
+with open('.streamlit/style.css') as f:
+    st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
+
 def main():
     st.title("📊 Interactive Fourier Series Decomposition")
     
