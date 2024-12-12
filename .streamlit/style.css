@@ -74,6 +74,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Math expressions - reset to default */
-.katex {
+.katex, .katex-html {
     font-family: KaTeX_Main, 'Times New Roman', serif !important;
+}
+
+.katex .mathnormal {
+    font-family: KaTeX_Math, 'Times New Roman', serif !important;
+    font-style: italic;
+}
+
+.katex .mathit {
+    font-family: KaTeX_Math, 'Times New Roman', serif !important;
+    font-style: italic;
 }
