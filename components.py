@@ -16,7 +16,7 @@ def render_theory_section():
     ### What is a Fourier Series?
     
     A Fourier series is a way to represent a periodic function as the sum of simple sine and cosine waves.
-    The mathematical representation is:
+    The mathematical representation in trigonometric form is:
 
     $f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left[a_n\cos\left(\frac{n\pi t}{L}\right) + b_n\sin\left(\frac{n\pi t}{L}\right)\right]$
 
@@ -24,6 +24,22 @@ def render_theory_section():
     - $a_0$, $a_n$, and $b_n$ are the Fourier coefficients
     - $L$ is half the period
     - $n$ represents the harmonic number
+
+    ### Complex Form
+    
+    The Fourier series can also be expressed using complex exponentials:
+
+    $f(t) = \sum_{n=-\infty}^{\infty} c_n e^{in\omega t}$
+
+    where:
+    - $c_n$ are the complex Fourier coefficients
+    - $\omega = \frac{\pi}{L}$ is the fundamental frequency
+    - $e^{i\theta} = \cos(\theta) + i\sin(\theta)$ (Euler's formula)
+
+    The relationship between the two forms:
+    - $c_0 = \frac{a_0}{2}$
+    - For $n > 0$: $c_n = \frac{a_n - ib_n}{2}$
+    - For $n < 0$: $c_n = \frac{a_{|n|} + ib_{|n|}}{2}$
     """)
 
     st.markdown("""
@@ -31,6 +47,7 @@ def render_theory_section():
     1. **Periodicity**: The function repeats every 2L units
     2. **Harmonics**: Higher frequency components (n > 1)
     3. **Convergence**: More terms = better approximation
+    4. **Complex Form**: Often simpler for theoretical analysis
     """)
 
 def render_interactive_demo():
