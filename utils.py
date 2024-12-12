@@ -6,7 +6,7 @@ def calculate_fourier_coefficients(f, T, n_terms):
     L = T/2
     t = np.linspace(-L, L, 1000)
     
-    a0 = 1/L * integrate.simpson(f(t), t)
+    a0 = 1/L * integrate.simpson(y=f(t), x=t)
     
     an = []
     bn = []
@@ -15,8 +15,8 @@ def calculate_fourier_coefficients(f, T, n_terms):
         an_integrand = lambda t: f(t) * np.cos(n * np.pi * t / L)
         bn_integrand = lambda t: f(t) * np.sin(n * np.pi * t / L)
         
-        an.append(1/L * integrate.simpson(an_integrand(t), t))
-        bn.append(1/L * integrate.simpson(bn_integrand(t), t))
+        an.append(1/L * integrate.simpson(y=an_integrand(t), x=t))
+        bn.append(1/L * integrate.simpson(y=bn_integrand(t), x=t))
     
     return a0, np.array(an), np.array(bn)
 
