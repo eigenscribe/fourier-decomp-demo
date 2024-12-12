@@ -3,14 +3,18 @@
 
 /* Main container */
 .main {
-    font-family: 'Aclonica', serif;
     background: linear-gradient(135deg, hsla(144, 100%, 89%, 0.1), hsla(42, 94%, 76%, 0.1));
     padding: 2rem;
 }
 
+/* Apply Aclonica font to all text */
+.stApp, .stMarkdown, p, div, span, button {
+    font-family: 'Aclonica', serif !important;
+}
+
 /* Headers */
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Philosopher', sans-serif;
+    font-family: 'Aclonica', serif !important;
     background: linear-gradient(135deg, #14a5ff, #8138ff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
