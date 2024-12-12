@@ -1,10 +1,11 @@
 /* Custom theme */
-@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Eagle+Lake&family=MedievalSharp&family=Philosopher&family=UnifrakturMaguntia&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&display=swap');
 
-/* Main container */
-.main {
-    background: linear-gradient(135deg, hsla(144, 100%, 89%, 0.1), hsla(42, 94%, 76%, 0.1));
-    padding: 2rem;
+/* Main container and background */
+.stApp {
+    background-image: url(https://assets.codepen.io/7124932/wispbackground.jpg?format=auto);
+    background-size: cover;
+    background-attachment: fixed;
 }
 
 /* Apply Aclonica font to all text */
@@ -12,7 +13,7 @@
     font-family: 'Aclonica', serif !important;
 }
 
-/* Headers */
+/* Headers with gradient */
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Aclonica', serif !important;
     background: linear-gradient(135deg, #14a5ff, #8138ff);
@@ -21,22 +22,33 @@ h1, h2, h3, h4, h5, h6 {
     text-align: center;
 }
 
-/* Sidebar */
-.css-1d391kg {
-    background: linear-gradient(180deg, hsla(144, 100%, 89%, 0.05), hsla(42, 94%, 76%, 0.05));
+/* Sidebar styling */
+.css-1d391kg, .css-163ttbj {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
 }
 
-/* Buttons and selectbox */
-.stButton>button, .stSelectbox>div>div {
-    background: linear-gradient(135deg, hsla(144, 100%, 89%, 0.2), hsla(42, 94%, 76%, 0.2));
-    border: 1px solid rgba(49, 51, 63, 0.2);
+/* Sidebar text gradient */
+.css-1d391kg .stRadio label, .css-163ttbj .stRadio label {
+    background: linear-gradient(135deg, #14a5ff, #8138ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Buttons and interactive elements */
+.stButton>button, .stSelectbox>div>div, .stNumberInput>div>div>input {
+    font-family: 'Aclonica', serif !important;
+    background: linear-gradient(135deg, rgba(20, 165, 255, 0.2), rgba(129, 56, 255, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 0.5rem;
     transition: all 0.3s ease;
+    color: #14a5ff !important;
 }
 
 .stButton>button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px rgba(20, 165, 255, 0.2);
+    background: linear-gradient(135deg, rgba(20, 165, 255, 0.3), rgba(129, 56, 255, 0.3));
 }
 
 /* Slider */
@@ -52,13 +64,15 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Markdown text */
-.stMarkdown {
-    font-family: 'Philosopher', sans-serif;
-    line-height: 1.6;
+/* Container styling */
+.block-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
 }
 
-/* Math equations */
+/* Math expressions - reset to default */
 .katex {
-    font-size: 1.1em;
+    font-family: KaTeX_Main, 'Times New Roman', serif !important;
 }
